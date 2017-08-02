@@ -213,7 +213,7 @@ Switching the lat/long in my ncdf file only took a single, short line of code:
 Ain&#39;t that sweet!
 
 There is also another big set of operators used by the pros, called CDO, available from the Max Planck Institute here:
-[https://code.mpimet.mpg.de/projects/cdo/files]
+[https://code.mpimet.mpg.de/projects/cdo/files](https://code.mpimet.mpg.de/projects/cdo/files)
 I installed it with Macports and found it useful as well.
 
 # References
