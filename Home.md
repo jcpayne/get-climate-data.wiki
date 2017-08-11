@@ -164,7 +164,7 @@ This product reports a binary value (snow/no-snow) for each pixel averaged over 
 Grid Resolution: 375m  
 Temporal resolution: Daily, or more frequently where swaths overlap.  
 Domain: Global  
-Period of Record: Currently available for limited dates in 2016 and 2017, but the archive will soon have a period of record dating back to January 1, 2012 and will continue forward in near-real time.
+Period of Record: Currently available for limited dates in 2016 and 2017, but the archive will soon have a period of record dating back to January 1, 2012 and will continue forward in near-real time.  
 Latency: Near-real time
 
 This is a new data source.  Snow cover is estimated from radiance data acquired by the Visible Infrared Imager Radiometer Suite (VIIRS) on board the Suomi National Polar-orbiting Partnership (NPP) satellite, which is in a sun-synchronous, near-circular polar orbit.  The product is designed to be compatible with MODIS Terra and Aqua Version 6 snow cover data sets, and like MODIS, it reports snow cover per pixel using the &quot;NDSI&quot; index, which ranges from 0 (no snow) to 100 (100% snow).  
