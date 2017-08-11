@@ -153,11 +153,21 @@ Domain: Global, but only tiles over land are produced.  Tiles are 1200 km x 1200
 Period of Record: 24 February 2000 to present  
 Latency: 2 days  
 
-This product reports snow cover per pixel using an index called &quot;NSDI&quot; that ranges from 0 (no snow) to 100 (100% snow).  Note that the previous version (Version 5) reported a binary snow/no-snow value for each pixel, but essentially used the same underlying algorithm.  It has special flags for cloud cover, night, lake ice, and other conditions.
+This product reports snow cover per pixel using an index called &quot;NDSI&quot; that ranges from 0 (no snow) to 100 (100% snow).  Note that the previous version (Version 5) reported a binary snow/no-snow value for each pixel, but essentially used the same underlying algorithm.  It has special flags for cloud cover, night, lake ice, and other conditions.
 
 **MODIS/Terra Snow Cover Eight-Day L3 Global 500m Grid, Version 6 (MOD10A2)** ([http://nsidc.org/data/mod10a2](http://nsidc.org/data/mod10a2))
 
-This product reports a binary value (snow/no-snow) for each pixel averaged over an 8-day period, which is &quot;the period of near repeat ground track of the MODIS satellites.&quot; The eight-day product is designed to minimize the effects of cloudiness, and to give a more spatially consistent snow extent map than the daily product.  It does not count NSDI values from 1-10 in the estimate of maximum snow cover, and only marks a pixel as &quot;cloud&quot; if all 8 days were cloud-covered; otherwise it chooses whatever observation was most common.  &quot;For example, if there were five snow-free land, and three cloud observations, the cell will be reported as snow-free land.&quot; (_MODIS Snow Products Collection 6 User Guide_).  The product also includes an 8-bit binary integer which gives the snow/no-snow value for each of the 8 days (I once wrote a grisly script to extract and sum it along a track in a stack of images).  The user&#39;s guide notes: &quot;_Typically the accuracy is similar to the MOD10A1 product, but may be lower because compositing of the daily snow commission errors over eight days can increase the percentage of error, spatially and temporally, despite the filter applied to reduce errors_.&quot;
+This product reports a binary value (snow/no-snow) for each pixel averaged over an 8-day period, which is &quot;the period of near repeat ground track of the MODIS satellites.&quot; The eight-day product is designed to minimize the effects of cloudiness, and to give a more spatially consistent snow extent map than the daily product.  It does not count NDSI values from 1-10 in the estimate of maximum snow cover, and only marks a pixel as &quot;cloud&quot; if all 8 days were cloud-covered; otherwise it chooses whatever observation was most common.  &quot;For example, if there were five snow-free land, and three cloud observations, the cell will be reported as snow-free land.&quot; (_MODIS Snow Products Collection 6 User Guide_).  The product also includes an 8-bit binary integer which gives the snow/no-snow value for each of the 8 days (I once wrote a grisly script to extract and sum it along a track in a stack of images).  The user&#39;s guide notes: &quot;_Typically the accuracy is similar to the MOD10A1 product, but may be lower because compositing of the daily snow commission errors over eight days can increase the percentage of error, spatially and temporally, despite the filter applied to reduce errors_.&quot;
+
+**VIIRS/NPP Snow Cover 6-Min L2 Swath 375m, Version 1** ([https://nsidc.org/data/VNP10/](https://nsidc.org/data/VNP10/))
+
+Grid Resolution: 375m  
+Temporal resolution: Daily, or more frequently where swaths overlap.  
+Domain: Global  
+Period of Record: Currently available for limited dates in 2016 and 2017, but the archive will soon have a period of record dating back to January 1, 2012 and will continue forward in near-real time.
+Latency: Near-real time
+
+This is a new data source.  Snow cover is estimated from radiance data acquired by the Visible Infrared Imager Radiometer Suite (VIIRS) on board the Suomi National Polar-orbiting Partnership (NPP) satellite, which is in a sun-synchronous, near-circular polar orbit.  The product is designed to be compatible with MODIS Terra and Aqua Version 6 snow cover data sets, and like MODIS, it reports snow cover per pixel using the &quot;NDSI&quot; index, which ranges from 0 (no snow) to 100 (100% snow).  
 
 # Notes on file formats
 
