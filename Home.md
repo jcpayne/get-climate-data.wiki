@@ -225,7 +225,8 @@ Ain&#39;t that sweet!
 **Climate Data Operators (CDO)**  
 There is another big set of command-line operators used by the pros, called CDO, that is available from the Max Planck Institute here:
 [https://code.mpimet.mpg.de/projects/cdo/files](https://code.mpimet.mpg.de/projects/cdo/files). 
-I installed it with Macports and found it useful as well.  For example, I needed to split a pile of NetCDF files that each contained a month of data into individual files containing one day of data, because a program I was using to load the NetCDF files into a PostgreSQL database was too stupid to realize that the monthly files had multiple dates.  NCO didn't seem to have any simple way to do that--the hard part is naming the daily files--but CDO had a one-line command that was built for exactly that and solved my problem in an instant:  
+I installed it with Macports and found it useful as well.  For example, I needed to split a pile of NetCDF files that each contained a month of data into individual files containing one day of data, because a program I was using to load the NetCDF files into a PostgreSQL database couldn't handle multiple dates.  NCO didn't seem to have any simple way to do that--the hard part is naming the daily files--but CDO had a one-line command that was built for exactly that and solved my problem in an instant:  
+
 ```cdo splitday $inputfile $outfile```
 
 
