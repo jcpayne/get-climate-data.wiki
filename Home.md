@@ -210,8 +210,7 @@ I ended up writing my own R script to use NASA&#39;s [MODIS Reprojection Tool](h
 **NetCDF Operators (NCO)**  
 If you need to modify or create NetCDF or HDF\* files, or do something complicated like taking longitudinal slices of a file (&quot;hyperslabs&quot;), you can mess around with user-friendly browsers, R packages and so on, but when that fails or slows to a crawl and you start tearing your hair out, there is a collection of very powerful and fast command-line-only functions that the professionals use.  It&#39;s called NCO (NetCDF Operators), and is maintained by Charlie Zender, one of those wizards who make it possible for the rest of us to muddle through our work.  It&#39;s available on GitHub ( [https://github.com/nco/nco)](https://github.com/nco/nco)).  The documentation at ([http://nco.sourceforge.net/nco.html)](http://nco.sourceforge.net/nco.html)) is very dense, but NCO is not difficult to use once you have installed it and figured out which function to use.  Once you&#39;ve banged your head on other non-solutions, you&#39;ll be grateful for NCO&#39;s power, even if it takes you a few tries to get the result you want.
 
-There are useful examples and hints here:
-
+There are useful examples and hints here:  
 [http://nelson.wisc.edu/ccr/resources/nco/ncea.php](http://nelson.wisc.edu/ccr/resources/nco/ncea.php)
 
 and here:  
@@ -224,9 +223,9 @@ Switching the lat/long in my ncdf file only took a single, short line of code:
 Ain&#39;t that sweet!
 
 **Climate Data Operators (CDO)**  
-There is another big set of command-line operators used by the pros, called CDO, available from the Max Planck Institute here:
-[https://code.mpimet.mpg.de/projects/cdo/files](https://code.mpimet.mpg.de/projects/cdo/files)
-I installed it with Macports and found it useful as well.  For example, I needed to split a NetCDF file that contained a month of data into individual files containing one day each, because a program I was using to load the NetCDF files into PostgreSQL was too stupid to realize that the monthly files had multiple dates.  NCO didn't seem to have any really simple way to do that--the hard part is naming the daily files--but CDO had a one-line command that was built for exactly that and solved my problem in an instant:  
+There is another big set of command-line operators used by the pros, called CDO, that is available from the Max Planck Institute here:
+[https://code.mpimet.mpg.de/projects/cdo/files](https://code.mpimet.mpg.de/projects/cdo/files). 
+I installed it with Macports and found it useful as well.  For example, I needed to split a pile of NetCDF files that each contained a month of data into individual files containing one day of data, because a program I was using to load the NetCDF files into a PostgreSQL database was too stupid to realize that the monthly files had multiple dates.  NCO didn't seem to have any simple way to do that--the hard part is naming the daily files--but CDO had a one-line command that was built for exactly that and solved my problem in an instant:  
 ```cdo splitday $inputfile $outfile```
 
 
